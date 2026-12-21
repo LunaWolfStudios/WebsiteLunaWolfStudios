@@ -772,8 +772,8 @@ const braveHearts: GamePageData = {
   related: ["sheep-tag-2", "hypno-halo", "paralily"],
   cta: {
     title: "Publish your game with us",
-    lead: "We publish indie games on Steam and Nintendo Switch. Send us a demo, an early build, or a finished release.",
-    primary: { label: "Pitch your game", href: "/publishing/" },
+    lead: "We do the technical work of getting indie games onto Steam and Nintendo Switch. See if we are a good fit for yours.",
+    primary: { label: "How publishing works", href: "/publishing/" },
     secondary: { label: "Contact us", href: "/contact/" },
   },
   ld: {

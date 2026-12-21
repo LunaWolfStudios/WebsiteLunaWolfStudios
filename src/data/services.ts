@@ -187,11 +187,11 @@ export const ADJACENT_OFFERS: Service[] = [
     title: "Publishing",
     short: "Bring your game to Steam and Nintendo Switch",
     summary:
-      "We work with indie developers to bring their games to platforms like Steam and Nintendo Switch, whether it is a demo, an early build, or a finished release. We published The Brave Hearts II: False Skies on Steam in 2026.",
+      "We help indie developers release their games on Steam, Nintendo Switch, and other platforms, and we do the technical work, certification requirements included. We published The Brave Hearts II: False Skies on Steam in 2026.",
     icon: "rocket",
     bullets: [
       "Steam publishing and platform integration",
-      "Windows build verification and release quality assurance",
+      "Certification requirements, build checks, and release testing",
       "Steam achievements, Steam Cloud, and controller usability",
     ],
     proof: ["the-brave-hearts-ii-false-skies", "hypno-halo", "paralily"],

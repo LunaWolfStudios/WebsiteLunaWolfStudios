@@ -162,6 +162,18 @@ design, not an inversion.
   `src/data/reviews.ts` records them. Never reword one, and never include a feature request,
   a caveat, or a criticism from a review.
 
+## Publishing
+
+- The offer is the technical work of a release: getting an indie game onto Steam, Nintendo
+  Switch, and other platforms, and meeting their certification requirements. It is not a
+  funding or a marketing deal, and the copy never reads as if we publish every game.
+- Funding, stated plainly: we rarely fund development, and the amounts are small. Never print
+  an amount or a wishlist threshold, and never turn away a developer for needing some money.
+- Pitches go through the Google Form (`LINKS.publishingForm`). The publishing page and
+  `public/llms.txt` name what it asks for; keep them in step when the form changes.
+- `public/robots.txt` stays open to search engines and AI crawlers. It turns away only
+  crawlers that collect contact details for sales lists and say they obey the file.
+
 ## Stores, logos, and prices
 
 - These are the studio's own products, so the platform's mark is shown on store buttons and
