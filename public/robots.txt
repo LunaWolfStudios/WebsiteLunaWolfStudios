@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Crawlers that collect contact details for sales email lists.
+User-agent: ZoominfoBot
+User-agent: VelenPublicWebCrawler
+Disallow: /
+
 Sitemap: https://lunawolfstudios.com/sitemap-index.xml

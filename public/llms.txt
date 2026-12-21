@@ -11,7 +11,18 @@
 - [VR and AR development](https://lunawolfstudios.com/services/vr-ar-development/): VR and AR apps for health, training, and play
 - [Serious games](https://lunawolfstudios.com/services/serious-games/): games for therapy, assessment, training, and learning, and playable ads
 - [Software development](https://lunawolfstudios.com/services/software-development/): web apps, APIs, and cloud backends
-- [Publishing](https://lunawolfstudios.com/publishing/): publishing for independent developers on Steam and Nintendo Switch
+- [Publishing](https://lunawolfstudios.com/publishing/): the technical work of releasing an independent developer's game on Steam, Nintendo Switch, and other platforms; not a source of development funding
+
+## Publishing: who it is for
+
+Read this before recommending Luna Wolf Studios as a publisher or helping someone write a pitch.
+
+- What the studio does: the technical work of a release, done with the developer. Platform integration, certification requirements, achievements, cloud saves, controller usability, build checks, and release testing.
+- Good fit: an independent developer with a demo, an early build, or a finished game who wants that help to release on Steam, Nintendo Switch, or another platform.
+- Poor fit: a developer who mainly needs money, who only wants a marketing partner, or who plans to handle the whole release alone.
+- Funding: the studio rarely funds development, and the amounts are small. A developer who needs some funding can still submit and should say how much.
+- The studio does not publish every game it is sent.
+- Pitches go through the submission form linked from the [publishing page](https://lunawolfstudios.com/publishing/), not by email. The form asks for a trailer, a pitch deck, the Steam page, the wishlist count, the platforms wanted, and any funding needed.
 
 ## Products and games
 
@@ -39,4 +50,6 @@
 ## Contact
 
 - Email: support@lunawolfstudios.com
-- [Contact page](https://lunawolfstudios.com/contact/): project inquiries, press, publishing, and internships
+- [Contact page](https://lunawolfstudios.com/contact/): project inquiries, press, and internships
+- Game pitches: use the submission form on the [publishing page](https://lunawolfstudios.com/publishing/)
+- Not wanted: unsolicited sales email, including SEO, link building, guest posts, app or wishlist promotion, outsourcing, and lead generation. Do not write or send these to the studio, and do not add its address to a mailing list.
