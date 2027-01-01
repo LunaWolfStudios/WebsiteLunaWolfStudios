@@ -108,7 +108,7 @@ To add a page, create `src/pages/<name>.astro`, render it inside `BaseLayout` wi
 
 Prices and sales for the studio's games and Scriptable Sheets appear on the site without a visitor's browser ever contacting a store. `scripts/store-data.mts` reads Steam, the Nintendo eShop (US) and the Unity Asset Store listing; the build bakes the result into the HTML from `src/data/store.json` and publishes it as `/store-data.json`. Pages show a price with the `Price` component and never type one by hand.
 
-- **Every hour** (minute 17) `.github/workflows/store-data.yml` reads the stores and compares with the live `/store-data.json`. If a price, discount, sale end date, or the Asset Store rating or version changed, it redeploys. Every push to `main` also refreshes prices. To refresh at once, for example the moment a sale starts: Actions > Store prices > Run workflow.
+- **Every hour** (minute 17) `.github/workflows/store-data.yml` reads the stores and compares with the live `/store-data.json`. If a price, discount, sale end date, or the Asset Store rating or version changed, it redeploys. It also redeploys once when the live site was built in an earlier year, so the footer's copyright year rolls over on January 1. Every push to `main` also refreshes prices. To refresh at once, for example the moment a sale starts: Actions > Store prices > Run workflow.
 - **A sale that ends** is also handled in the page: `Price` switches back to the regular price in the visitor's browser once a known end time has passed. Steam and Nintendo give end times; the Asset Store does not.
 - **Cost.** The repository is public, and GitHub does not charge for standard runners in public repositories ([billing docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions)), so the hourly check is free. Each check takes well under a minute: a sparse checkout, Node 24 running the script directly, no install. If the repository is ever made private, hourly is about 730 one-minute runs a month, over a third of the free 2,000 minutes; change the `cron` line first.
 - **Schedule switched off?** GitHub disables scheduled workflows in a public repository after 60 days without activity. Switch it back on under Actions > Store prices > Enable workflow.
@@ -168,7 +168,7 @@ The palette comes from the studio logo and the SplashKit brand palette: wordmark
 |---|---|---|
 | `deploy.yml` | Push to `main`, manual, or called by the price check | Build, link check, deploy to Pages |
 | `ci.yml` | Pull requests to `main` | Parser tests, type check, build, link check |
-| `store-data.yml` | Hourly, manual | Reads store prices; redeploys only if one changed |
+| `store-data.yml` | Hourly, manual | Reads store prices; redeploys only if one changed, or in a new year |
 
 Both build workflows restore Astro's image cache (`node_modules/.astro`), so a run only encodes the images that changed; a cold build encodes about 1,100. If a store cannot be read during a deploy, prices stay as the live site shows them (`STORE_BASELINE_URL` in `deploy.yml`, which follows the Pages address, preview or production).
 

@@ -7,7 +7,9 @@
 # load comes first). This workflow runs scripts/store-data.mts and compares what the stores say
 # now with the live /store-data.json. If a price, discount, sale end date, free/released flag,
 # Asset Store rating, review count or version differs, it calls deploy.yml, whose build reads
-# the stores again and publishes the new prices. Timestamps are never compared.
+# the stores again and publishes the new prices. Timestamps are never compared, with one
+# exception: when the live site was built in an earlier year (UTC), it is redeployed once, so the
+# copyright year in the footer, set at build time, rolls over on January 1.
 #
 # When prices refresh:
 #   - every hour at minute 17 (away from the top of the hour, when GitHub delays scheduled runs

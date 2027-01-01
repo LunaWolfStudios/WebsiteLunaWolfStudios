@@ -18,7 +18,10 @@
  *   ... --changed-against <file|url>                   print changed=true|false (and write it to
  *                                                      $GITHUB_OUTPUT), comparing prices, sales,
  *                                                      flags, rating, reviews and version; never
- *                                                      timestamps. Also the baseline (below).
+ *                                                      timestamps, except that a site built in
+ *                                                      an earlier year counts as changed (the
+ *                                                      footer's year is set at build time).
+ *                                                      Also the baseline (below).
  *   ... --baseline <file|url>                          previous values come from here, not the
  *                                                      snapshot (the live site's copy in CI)
  *   ... --strict                                       exit 1 when any read fails (debugging)
@@ -627,6 +630,12 @@ export function diff(a: StoreSnapshot, b: StoreSnapshot): string[] {
   return lines;
 }
 
+/** The footer's copyright year is set at build time, so a new year needs a deploy. UTC, like the runner. */
+function yearDiff(live: StoreSnapshot, fresh: StoreSnapshot): string[] {
+  const [from, to] = [live, fresh].map((s) => new Date(s.fetchedAt).getUTCFullYear());
+  return from < to ? [`site built in ${from}, now ${to}`] : [];
+}
+
 const money = (c: number | null) => (c === null ? "no price" : `$${(c / 100).toFixed(2)}`);
 
 function describe(o: StoreOffer): string {
@@ -784,6 +793,11 @@ async function selfTest(): Promise<number> {
     "x/steam: finalCents 1999 -> 999",
     "x/steam: discountPercent 0 -> 50",
   ]));
+  const at = (fetchedAt: string): StoreSnapshot => ({ fetchedAt, products: {} });
+  check("yearDiff: sees a new year", () =>
+    assert.deepEqual(yearDiff(at("2026-12-31T23:59:59.000Z"), at("2027-01-01T00:17:00.000Z")), ["site built in 2026, now 2027"]));
+  check("yearDiff: same year is no change", () =>
+    assert.deepEqual(yearDiff(at("2027-01-01T00:20:00.000Z"), at("2027-12-31T23:17:00.000Z")), []));
 
   console.log(failed ? `[store] self-test: ${failed} failed` : "[store] self-test: all passed");
   return failed ? 1 : 0;
@@ -878,7 +892,7 @@ export async function runStoreData(argv: string[]): Promise<number> {
     if (!against) {
       log(`cannot read ${opts.against} (${againstProblem}); reporting no change, so nothing is deployed`);
     } else {
-      const lines = diff(against, fresh);
+      const lines = [...diff(against, fresh), ...yearDiff(against, fresh)];
       changed = lines.length > 0;
       log(changed ? `changed against ${opts.against}:\n    ${lines.join("\n    ")}` : `no change against ${opts.against}`);
     }
