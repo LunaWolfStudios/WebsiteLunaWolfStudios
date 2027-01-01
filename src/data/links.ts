@@ -8,7 +8,7 @@ export const LINKS = {
   youtube: "https://www.youtube.com/channel/UChazyMKvfyTFi5tgD3i_SGg",
   x: "https://x.com/lunawolfstudios",
   linkedin: "https://www.linkedin.com/company/luna-wolf-studios",
-  facebook: "https://facebook.com/LunaWolfStudio/",
+  facebook: "https://www.facebook.com/LunaWolfStudios/",
   instagram: "https://www.instagram.com/lunawolfstudios",
   twitch: "https://www.twitch.tv/lunawolfstudios",
   bluesky: "https://bsky.app/profile/lunawolfstudios.bsky.social",
